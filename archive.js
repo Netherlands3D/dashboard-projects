@@ -21,6 +21,21 @@ export async function readProjectArchive(file) {
   let cursor = directoryStart;
   let uncompressed = 0;
   let project;
+  let protectedArchive;
+  const aesMethod = (start, end) => {
+    let extra = start;
+    while (extra + 4 <= end) {
+      const length = u16(extra + 2);
+      if (extra + 4 + length > end) throw invalid();
+      if (u16(extra) === 0x9901) {
+        if (length !== 7 || ![1, 2].includes(u16(extra + 4)) ||
+            u16(extra + 6) !== 0x4541 || bytes[extra + 8] !== 3) throw invalid();
+        return u16(extra + 9);
+      }
+      extra += 4 + length;
+    }
+    throw invalid();
+  };
   const seen = new Set();
   for (let i = 0; i < u16(end + 10); i++) {
     if (cursor + 46 > end || u32(cursor) !== 0x02014b50) throw invalid();
@@ -34,7 +49,12 @@ export async function readProjectArchive(file) {
     const extraStart = nameStart + nameSize;
     const extraEnd = extraStart + u16(cursor + 30);
     cursor = extraEnd + u16(cursor + 32);
-    if (cursor > end || flags & 1 || ![0, 8].includes(method)) throw invalid();
+    if (cursor > end) throw invalid();
+    const encrypted = Boolean(flags & 1);
+    protectedArchive ??= encrypted;
+    if (encrypted !== protectedArchive || (encrypted && method !== 99)) throw invalid();
+    const compression = encrypted ? aesMethod(extraStart, extraEnd) : method;
+    if (![0, 8].includes(compression)) throw invalid();
 
     // Twin exports can put entry sizes in ZIP64 extra fields even for small archives.
     if ([size, compressed, local].includes(0xffffffff)) {
@@ -61,20 +81,28 @@ export async function readProjectArchive(file) {
     catch { throw invalid(); }
     const normalized = name.toLowerCase();
     const dataStart = local + 30 + u16(local + 26) + u16(local + 28);
-    if (!name || name === "." || name === ".." || /[\\/:\x00-\x1f]/u.test(name) ||
+    if (!name || /[. ]$/u.test(name) || /[<>:"/\\|?*\x00-\x1f]/u.test(name) ||
+        /^(?:CON|PRN|AUX|NUL|CONIN\$|CONOUT\$|(?:COM|LPT)[1-9¹²³]) *(?:\.|$)/iu.test(name) ||
         seen.has(normalized) || u16(local + 6) !== flags || u16(local + 8) !== method ||
         u16(local + 26) !== nameSize || dataStart + compressed > directoryStart ||
         !bytes.subarray(nameStart, nameStart + nameSize).every((byte, j) => byte === bytes[local + 30 + j])) throw invalid();
+
+    if (encrypted && (compressed < 28 || aesMethod(local + 30 + nameSize, dataStart) !== compression))
+      throw invalid();
 
     seen.add(normalized);
     uncompressed += size;
     if (uncompressed > 500 * MB) throw new Error("Het uitgepakte project is groter dan 500 MB.");
     if (name === "project.json") {
-      if (size > 10 * MB || (method === 0 && compressed !== size)) throw invalid();
-      project = { data: bytes.subarray(dataStart, dataStart + compressed), method, size };
+      if (size > 10 * MB || (compression === 0 && compressed !== size + (encrypted ? 28 : 0)))
+        throw invalid();
+      project = { data: bytes.subarray(dataStart, dataStart + compressed), method: compression, size };
     }
   }
   if (cursor !== end || !project) throw invalid();
+
+  // Twin checks the encrypted project contents after the visitor enters the password.
+  if (protectedArchive) return bytes;
 
   try {
     let payload = project.data;

@@ -1,5 +1,5 @@
-import { readProjectArchive } from "./archive.js";
-import { projectPath, viewerUrl } from "./catalogue.js";
+import { readProjectArchive } from "./archive.js?v=2";
+import { projectPath, viewerUrl } from "./catalogue.js?v=2";
 import { GalleryRepository } from "./github.js";
 
 const find = id => document.getElementById(id);
@@ -31,8 +31,8 @@ function edit(project) {
   find("save-project").textContent = editing ? "Wijzigingen publiceren" : "Publiceren";
   find("new-project").hidden = !editing;
   find("file-help").textContent = editing
-    ? "Kies een .nl3d-bestand (max. 50 MB) om de huidige versie te vervangen."
-    : "Maximaal 50 MB. Het projectbestand wordt openbaar.";
+    ? "Kies een .nl3d-bestand (max. 50 MB) om de huidige versie te vervangen. Gebruik de beveiligde export als een wachtwoord vereist is."
+    : "Maximaal 50 MB. Het bestand is openbaar. Upload de beveiligde NL3D-export als een wachtwoord vereist is.";
 }
 
 function render() {

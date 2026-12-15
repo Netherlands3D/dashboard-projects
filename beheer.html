@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Dashboardprojecten beheren | Netherlands3D</title>
   <link rel="stylesheet" href="./gallery.css">
-  <script type="module" src="./beheer.js"></script>
+  <script type="module" src="./beheer.js?v=2"></script>
 </head>
 <body>
   <header class="site-header">
@@ -48,7 +48,7 @@
           <textarea id="project-description" rows="3" maxlength="360" required></textarea>
           <label for="project-file">Projectbestand (.nl3d)</label>
           <input id="project-file" type="file" accept=".nl3d" aria-describedby="file-help" required>
-          <p id="file-help" class="hint">Maximaal 50 MB. Het projectbestand wordt openbaar.</p>
+          <p id="file-help" class="hint">Maximaal 50 MB. Het bestand is openbaar. Upload de beveiligde NL3D-export als een wachtwoord vereist is.</p>
           <div class="actions">
             <button type="submit" id="save-project" class="button">Publiceren</button>
             <button type="button" id="new-project" class="button secondary" hidden>Annuleren</button>

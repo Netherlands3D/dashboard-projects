@@ -19,6 +19,6 @@ Een naam, korte beschrijving en .nl3d-bestand zijn vereist voor een nieuw projec
 
 Het bestand en de catalogus worden samen in één commit gepubliceerd. Bij gelijktijdige wijzigingen wordt de branch niet geforceerd overschreven. Vernieuw de beheerpagina en probeer dan opnieuw. GitHub Pages bouwt vanuit de hoofdbranch en heeft tijd nodig om wijzigingen openbaar te maken.
 
-Publiceer alleen bestanden die openbaar beschikbaar mogen worden. Het beheer accepteert onversleutelde NL3D-projecten tot 50 MB met maximaal 500 MB aan uitgepakte inhoud. Het voorbeeldproject is gebaseerd op het openbare Twin-template. Zie LICENSE.txt.
+Publiceer alleen bestanden die openbaar beschikbaar mogen worden. Het beheer accepteert gewone en volledig met AES-256 beveiligde NL3D-projecten tot 50 MB, met maximaal 500 MB aan uitgepakte inhoud. Gebruik de beveiligde export om een wachtwoord te vereisen. Het versleutelde bestand, de titel en de beschrijving zijn openbaar. Deel het wachtwoord afzonderlijk. Twin vraagt erom bij het openen in de viewer of de bibliotheek. Het voorbeeldproject is gebaseerd op het openbare Twin-template. Zie LICENSE.txt.
 
 **Open in NL3D** vereist een Twin-build met de ondersteuning voor de queryparameter `dashboardProject`.
