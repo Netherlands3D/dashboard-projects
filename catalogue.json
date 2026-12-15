@@ -1,0 +1,11 @@
+{
+  "projects": [
+    {
+      "id": "amsterdam",
+      "title": "Amsterdam testproject",
+      "description": "Een voorbeeldproject met een kaartweergave van Amsterdam om de projectlink te testen.",
+      "project": "projects/amsterdam.nl3d",
+      "viewer": "https://netherlands3d.eu/twin/?dashboardProject=amsterdam"
+    }
+  ]
+}
