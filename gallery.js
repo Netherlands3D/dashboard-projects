@@ -1,4 +1,4 @@
-import { projectPath, validateCatalogue, viewerUrl } from "./catalogue.js";
+import { projectPath, validateCatalogue, viewerUrl } from "./catalogue.js?v=2";
 
 const status = document.querySelector("#status");
 const grid = document.querySelector("#projects");
