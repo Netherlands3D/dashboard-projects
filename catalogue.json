@@ -6,6 +6,13 @@
       "description": "Een voorbeeldproject met een kaartweergave van Amsterdam om de projectlink te testen.",
       "project": "projects/amsterdam.nl3d",
       "viewer": "https://netherlands3d.eu/twin/?dashboardProject=amsterdam"
+    },
+    {
+      "id": "dashboard-sloterdijk",
+      "title": "Dashboard Sloterdijk",
+      "description": "Dit is de eerste test om te kijken of de library werkt.",
+      "project": "projects/dashboard-sloterdijk.nl3d",
+      "viewer": "https://netherlands3d.eu/twin/?dashboardProject=dashboard-sloterdijk"
     }
   ]
 }
