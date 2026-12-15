@@ -1,6 +1,7 @@
 export const projectId = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const projectPath = id => `projects/${id}.nl3d`;
-export const viewerUrl = id => `https://netherlands3d.eu/twin/?dashboardProject=${encodeURIComponent(id)}`;
+// Use the Dashboarding preview until the main Twin viewer supports dashboardProject.
+export const viewerUrl = id => `https://protofunk.github.io/twin-dashboarding/?dashboardProject=${encodeURIComponent(id)}`;
 
 export function validateCatalogue(value) {
   const ids = new Set();
