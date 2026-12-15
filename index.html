@@ -4,45 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Open gepubliceerde dashboardprojecten in de Netherlands3D-viewer.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>Dashboardprojecten | Netherlands3D</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172a3d; background: #f2f6f9; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    .wrap { width: min(100% - 3rem, 66rem); margin-inline: auto; }
-    header { background: #102e49; color: #fff; padding: 1.15rem 0; border-bottom: 4px solid #6cc3d5; }
-    header a { color: inherit; font-size: 1.08rem; font-weight: 750; text-decoration: none; }
-    main { padding: clamp(2.5rem, 8vw, 6rem) 0; }
-    h1 { margin: 0; font-size: clamp(2.3rem, 6vw, 4.25rem); letter-spacing: -.055em; line-height: 1.04; }
-    .intro { margin: 1rem 0 2.75rem; color: #435b72; font-size: 1.125rem; line-height: 1.55; }
-    article {
-      max-width: 39rem; padding: clamp(1.35rem, 4vw, 2.5rem); background: #fff;
-      border: 1px solid #d5e0e9; border-radius: .9rem; box-shadow: 0 8px 26px #173a5710;
-    }
-    h2 { margin: 0; font-size: 1.65rem; line-height: 1.18; letter-spacing: -.025em; }
-    article p { max-width: 44ch; color: #435b72; line-height: 1.55; margin: .85rem 0 1.5rem; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.3rem; }
-    .primary { background: #075482; color: #fff; padding: .8rem 1.1rem; border-radius: .38rem; font-weight: 700; text-decoration: none; }
-    .primary:hover { background: #093b60; }
-    .download { color: #075482; text-underline-offset: .2em; }
-    a:focus-visible { outline: 3px solid #e28b1e; outline-offset: 4px; }
-  </style>
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./gallery.js"></script>
 </head>
 <body>
-  <header>
-    <div class="wrap"><a href="https://netherlands3d.eu/">Netherlands3D</a></div>
+  <header class="site-header">
+    <div class="wrap"><a href="https://netherlands3d.eu/"><img src="./netherlands3d.png" alt="Netherlands3D" width="216" height="32"></a></div>
   </header>
-  <main class="wrap">
-    <h1>Dashboardprojecten</h1>
-    <p class="intro">Open gepubliceerde projecten in de Netherlands3D-viewer.</p>
-    <article aria-labelledby="amsterdam-title">
-      <h2 id="amsterdam-title">Amsterdam testproject</h2>
-      <p>Een voorbeeldproject met een kaartweergave van Amsterdam om de projectlink te testen.</p>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Dashboardprojecten</h1>
+        <p>Bekijk gepubliceerde projecten in de Netherlands3D-viewer.</p>
+      </div>
+    </section>
+    <section class="wrap content" aria-label="Gepubliceerde projecten">
+      <p class="status" id="status" role="status">Projecten laden…</p>
+      <div id="projects" class="grid"></div>
+      <noscript>Schakel JavaScript in om de projectcatalogus te laden.</noscript>
+    </section>
+  </main>
+  <template id="project-template">
+    <article class="card">
+      <h2></h2>
+      <p class="description"></p>
       <div class="actions">
-        <a class="primary" href="https://netherlands3d.eu/twin/?dashboardProject=amsterdam">Open in NL3D</a>
-        <a class="download" href="./projects/amsterdam.nl3d" download>Download .nl3d</a>
+        <a class="button" data-open>Open in NL3D</a>
+        <a class="text-link" data-download download>Download .nl3d</a>
       </div>
     </article>
-  </main>
+  </template>
 </body>
 </html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Dashboardprojecten beheren | Netherlands3D</title>
+  <link rel="stylesheet" href="./gallery.css">
+  <script type="module" src="./beheer.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="./"><img src="./netherlands3d.png" alt="Netherlands3D" width="216" height="32"></a>
+      <a class="text-link" href="./">Naar de galerij</a>
+    </div>
+  </header>
+  <main class="wrap content admin">
+    <h1>Dashboardprojecten beheren</h1>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <form id="access" class="card flow" autocomplete="off">
+      <h2>Toegang tot GitHub</h2>
+      <p>Gebruik een fine-grained GitHub-token met schrijfrechten voor <strong>Netherlands3D/dashboard-projects</strong>.</p>
+      <label for="credential">GitHub-token</label>
+      <input id="credential" type="password" autocomplete="off" spellcheck="false" required>
+      <div class="actions">
+        <button class="button">Verbinden</button>
+        <a href="https://github.com/Netherlands3D/dashboard-projects#beheertoegang" class="text-link">Token instellen</a>
+      </div>
+    </form>
+    <div id="workspace" hidden>
+      <div class="header-inner workspace-header">
+        <p id="editor-name"></p>
+        <button type="button" class="button secondary" id="disconnect">Verbinding verbreken</button>
+      </div>
+      <div class="admin-layout">
+        <section class="card flow">
+          <h2>Gepubliceerde projecten</h2>
+          <div id="editor-list" class="flow"></div>
+        </section>
+        <form id="project-form" class="card flow">
+          <h2 id="form-title">Project toevoegen</h2>
+          <label for="project-title">Naam</label>
+          <input id="project-title" maxlength="100" required>
+          <label for="project-description">Korte beschrijving</label>
+          <textarea id="project-description" rows="3" maxlength="360" required></textarea>
+          <label for="project-file">Projectbestand (.nl3d)</label>
+          <input id="project-file" type="file" accept=".nl3d" aria-describedby="file-help" required>
+          <p id="file-help" class="hint">Maximaal 50 MB. Het projectbestand wordt openbaar.</p>
+          <div class="actions">
+            <button type="submit" id="save-project" class="button">Publiceren</button>
+            <button type="button" id="new-project" class="button secondary" hidden>Annuleren</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

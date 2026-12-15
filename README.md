@@ -1,9 +1,24 @@
 # Netherlands3D dashboard gallery
 
-Publish these files at the root of `Netherlands3D/dashboard-projects`. In GitHub Pages settings, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. Leave the project repository's custom domain field empty to use the organization's domain if configured.
+- [Open de galerij](https://netherlands3d.eu/dashboard-projects/)
+- [Dashboardprojecten beheren](https://netherlands3d.eu/dashboard-projects/beheer.html)
 
-The target URL is `https://netherlands3d.eu/dashboard-projects/`. Confirm the URL shown in Pages settings and fetch `/dashboard-projects/projects/amsterdam.nl3d` on that same domain. Twin resolves the project against the viewer's origin.
+## Beheertoegang
 
-The **Open in NL3D** button requires a deployed Twin build containing the `dashboardProject` startup parameter from the `feature/db-library` changes. The test file is based on the public Netherlands3D Twin project template, with its camera position set to Amsterdam. It contains no working dashboard export, XLSX data or project models. See LICENSE.txt for the template's licence.
+Het beheer gebruikt een persoonlijk, **fine-grained** GitHub-token van een Netherlands3D-organisatielid met schrijfrechten voor deze repository. De beheerlink zelf verleent geen schrijfrechten.
 
-To add a project, publish its `.nl3d` file in `projects/`, add the same ID and paths to the gallery and `catalogue.json`, and set the viewer query value to that ID. Files on public Pages are publicly downloadable.
+1. Maak het token aan onder [GitHub → Settings → Developer settings → Fine-grained tokens](https://github.com/settings/personal-access-tokens/new).
+2. Kies **Netherlands3D** als resource owner, **Only select repositories** en uitsluitend **dashboard-projects**. Geef de repositorymachtiging **Contents: Read and write**. Kies een korte geldigheidsduur.
+3. Vraag indien nodig de organisatiebeheerder om het token goed te keuren. Open de beheerpagina via HTTPS en verbind het token daar. Het token wordt vanuit de browser alleen aan de GitHub API gestuurd en blijft alleen in het geheugen van de geopende beheerpagina.
+
+Geef alleen vertrouwde redacteuren schrijfrechten op deze bronrepository. Contents-schrijfrechten gelden ook voor de overige bestanden in deze repository. Er is geen afzonderlijke beheerrol voor uitsluitend de catalogus.
+
+## Publiceren
+
+Een naam, korte beschrijving en .nl3d-bestand zijn vereist voor een nieuw project. Bij een update kun je alleen de metadata wijzigen of het bestand vervangen. De bestaande projectlink blijft geldig. Bij verwijderen verdwijnt het project uit de galerij en uit de huidige bronbestanden. Oudere versies blijven in de openbare Git-geschiedenis.
+
+Het bestand en de catalogus worden samen in één commit gepubliceerd. Bij gelijktijdige wijzigingen wordt de branch niet geforceerd overschreven. Vernieuw de beheerpagina en probeer dan opnieuw. GitHub Pages bouwt vanuit de hoofdbranch en heeft tijd nodig om wijzigingen openbaar te maken.
+
+Publiceer alleen bestanden die openbaar beschikbaar mogen worden. Het beheer accepteert onversleutelde NL3D-projecten tot 50 MB met maximaal 500 MB aan uitgepakte inhoud. Het voorbeeldproject is gebaseerd op het openbare Twin-template. Zie LICENSE.txt.
+
+**Open in NL3D** vereist een Twin-build met de ondersteuning voor de queryparameter `dashboardProject`.
