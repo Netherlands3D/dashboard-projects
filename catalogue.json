@@ -13,13 +13,6 @@
       "description": "Dit is de eerste test om te kijken of de library werkt.",
       "project": "projects/dashboard-sloterdijk.nl3d",
       "viewer": "https://netherlands3d.eu/twin/?dashboardProject=dashboard-sloterdijk"
-    },
-    {
-      "id": "beveiligd-dashboard-sloterdijk",
-      "title": "Beveiligd Dashboard Sloterdijk",
-      "description": "Een beveiligde versie van het Dashboard project.",
-      "project": "projects/beveiligd-dashboard-sloterdijk.nl3d",
-      "viewer": "https://protofunk.github.io/twin-dashboarding/?dashboardProject=beveiligd-dashboard-sloterdijk"
     }
   ]
 }
