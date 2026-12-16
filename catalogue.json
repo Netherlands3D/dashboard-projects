@@ -2,10 +2,10 @@
   "projects": [
     {
       "id": "dashboard-sloterdijk",
-      "title": "Dashboard Sloterdijk",
+      "title": "Dashboard Sloterdijk Tijdlijn",
       "description": "Dit is de eerste test om te kijken of de library werkt.",
       "project": "projects/dashboard-sloterdijk.nl3d",
-      "viewer": "https://netherlands3d.eu/twin/?dashboardProject=dashboard-sloterdijk"
+      "viewer": "https://protofunk.github.io/twin-dashboarding/?dashboardProject=dashboard-sloterdijk"
     },
     {
       "id": "koningsweg-2-utrecht",
