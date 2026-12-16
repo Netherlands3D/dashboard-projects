@@ -13,6 +13,13 @@
       "description": "test met het pilotproject voor T4R",
       "project": "projects/koningsweg-2-utrecht.nl3d",
       "viewer": "https://protofunk.github.io/twin-dashboarding/?dashboardProject=koningsweg-2-utrecht"
+    },
+    {
+      "id": "sloterdijk-beveiligd",
+      "title": "Sloterdijk beveiligd",
+      "description": "deze hebben we net gemaakt",
+      "project": "projects/sloterdijk-beveiligd.nl3d",
+      "viewer": "https://protofunk.github.io/twin-dashboarding/?dashboardProject=sloterdijk-beveiligd"
     }
   ]
 }
