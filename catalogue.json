@@ -20,6 +20,13 @@
       "description": "Een beveiligde versie van het dashboard project",
       "project": "projects/dashboard-sloterdijk-beveiligd.nl3d",
       "viewer": "https://protofunk.github.io/twin-dashboarding/?dashboardProject=dashboard-sloterdijk-beveiligd"
+    },
+    {
+      "id": "testbestandje-utrecht",
+      "title": "Testbestandje Utrecht",
+      "description": "Hallo hier is het tekstje dat op de toevoegen knop terecht komt.",
+      "project": "projects/testbestandje-utrecht.nl3d",
+      "viewer": "https://protofunk.github.io/twin-dashboarding/?dashboardProject=testbestandje-utrecht"
     }
   ]
 }
